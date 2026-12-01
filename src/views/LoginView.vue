@@ -15,7 +15,7 @@ function entrar() {
     return
   }
 
-  localStorage.setItem('usuarioLogado', JSON.stringify({
+  sessionStorage.setItem('usuarioLogado', JSON.stringify({
     nome: 'Administrador',
     email: email.value.trim()
   }))

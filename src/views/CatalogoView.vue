@@ -17,7 +17,7 @@ const products = [
 ]
 
 onMounted(() => {
-  const savedUser = localStorage.getItem('usuarioLogado')
+  const savedUser = sessionStorage.getItem('usuarioLogado')
   userName.value = savedUser ? JSON.parse(savedUser).nome : ''
 })
 
@@ -33,7 +33,7 @@ function addToCart() {
 }
 
 function sair() {
-  localStorage.removeItem('usuarioLogado')
+  sessionStorage.removeItem('usuarioLogado')
   router.replace('/login')
 }
 </script>

@@ -21,7 +21,7 @@ Projeto prático de Programação Web I feito com Vue.js 3 e Vite. A página tem
 
 O carrinho pedido na atividade é representado pelo **contador de itens**. Cada clique em “Adicionar ao Carrinho” acrescenta uma unidade.
 
-O login usa credenciais fixas e `localStorage` apenas para demonstrar as rotas e a reatividade; não há servidor de autenticação.
+O login usa credenciais fixas e `sessionStorage` apenas para demonstrar as rotas e a reatividade. A sessão termina ao fechar a aba ou ao clicar em “Sair”; não há servidor de autenticação.
 
 ## Como executar
 
@@ -35,8 +35,9 @@ Para gerar a versão de produção, execute `npm run build`. A pasta `dist/` é 
 
 ## Teste rápido
 
-- Ao abrir `/`, o aplicativo redireciona para `/login`.
+- Ao abrir `/`, o aplicativo sempre redireciona para `/login`.
 - Sem login, abrir `/catalogo` diretamente também redireciona para `/login`.
+- Um login antigo salvo em `localStorage` não libera o catálogo.
 - Credenciais incorretas mostram uma mensagem de erro; as credenciais de teste abrem `/catalogo` com o nome do usuário no topo.
 - Ao clicar em “Sair”, o aplicativo volta para `/login` e bloqueia novamente o catálogo.
 - Depois de entrar, o contador mostra `0` e os cinco produtos aparecem.
